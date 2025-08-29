@@ -1,0 +1,31 @@
+{
+    "label":"dos",
+    "label_id":"0x12345678",
+    "units":"sectors",
+    "inFile":"{{.InFile}}",
+    "outFile":"{{.OutFile}}",
+    "partitions":[
+        {
+            "label":"BOOT",
+            "StartAt":2048,
+            "Size":100000,
+            "Type":"W95 FAT32 (LBA)",
+            "Bootable":true,
+            "LoopPath":"",
+            "MountPath":"",
+            "Grub":{
+                "BIOS":true,
+                  "UEFI":true,
+                "Redirect":"SYSTEM",
+                "PartitionModule":[]
+            }
+        },
+        {
+            "label":"SYSTEM",
+            "Type":"Linux",
+            "LoopPath":"",
+            "MountPath":"",
+            "ISOPARTITION":true
+        }
+    ]
+}

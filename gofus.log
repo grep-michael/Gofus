@@ -1,0 +1,71 @@
+Gofus: 2025/08/29 10:54:47 usb_imager.go:24: USB imager using config
+	&{Label:dos LabelID:0x12345678 Units:sectors InFile:/home/guest/Downloads/debian.iso OutFile:/dev/sdd Partitions:[0xc0000d60e0 0xc0000d6150]}
+Gofus: 2025/08/29 10:54:47 file_initiallizer.go:74: umount command failed: exit status 32
+Gofus: 2025/08/29 10:54:47 file_initiallizer.go:75: 
+
+Gofus: 2025/08/29 10:54:47 file_initiallizer.go:47: WipeFs out
+	stdout ()
+	stderr ()
+Gofus: 2025/08/29 10:54:47 disk_partitionare.go:33: PARTITION TABLE
+	label: dos
+	label-id: 0x12345678
+	unit: sectors
+		/dev/sdd1 : name="BOOT", start=2048, size=100000, type=0C, bootable
+		/dev/sdd2 : name="SYSTEM", type=83
+
+Gofus: 2025/08/29 10:54:47 disk_partitionare.go:46: sfdisk out: Checking that no-one is using this disk right now ... OK
+
+	Disk /dev/sdd: 1.24 GiB, 1327448576 bytes, 2592673 sectors
+	Units: sectors of 1 * 512 = 512 bytes
+	Sector size (logical/physical): 512 bytes / 512 bytes
+	I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+	>>> Script header accepted.
+	>>> Script header accepted.
+	>>> Script header accepted.
+	>>> Created a new DOS (MBR) disklabel with disk identifier 0x12345678.
+	/dev/sdd1: Created a new partition 1 of type 'W95 FAT32 (LBA)' and of size 48.8 MiB.
+	Partition #1 contains a vfat signature.
+	/dev/sdd2: Created a new partition 2 of type 'Linux' and of size 1.2 GiB.
+	Partition #2 contains a ext4 signature.
+	/dev/sdd3: Done.
+
+	New situation:
+	Disklabel type: dos
+	Disk identifier: 0x12345678
+
+	Device     Boot  Start     End Sectors  Size Id Type
+	/dev/sdd1  *      2048  102047  100000 48.8M  c W95 FAT32 (LBA)
+	/dev/sdd2       102400 2592672 2490273  1.2G 83 Linux
+
+	The partition table has been altered.
+
+Gofus: 2025/08/29 10:54:47 disk_partitionare.go:60: MKFS COMMAND: mkfs.vfat -F 32 -n BOOT /dev/loop0p1
+Gofus: 2025/08/29 10:54:47 disk_partitionare.go:61: stdout (mkfs.fat 4.2 (2021-01-31)
+	)
+	stderr ()
+Gofus: 2025/08/29 10:54:47 disk_partitionare.go:60: MKFS COMMAND: mkfs.ext4 -F -L SYSTEM /dev/loop0p2
+Gofus: 2025/08/29 10:54:47 disk_partitionare.go:61: stdout (Discarding device blocks:      0/311284             done                            
+	Creating filesystem with 311284 4k blocks and 77920 inodes
+	Filesystem UUID: 91bccdc5-523b-4ad1-b3e4-24a15581da92
+	Superblock backups stored on blocks: 
+		32768, 98304, 163840, 229376, 294912
+
+	Allocating group tables:  0/10     done                            
+	Writing inode tables:  0/10     done                            
+	Creating journal (8192 blocks): done
+	Writing superblocks and filesystem accounting information:  0/10     done
+
+	)
+	stderr (mke2fs 1.47.2 (1-Jan-2025)
+	)
+Gofus: 2025/08/29 10:54:50 grub_installer.go:106: Dropping grub redirect stub to 
+	--/tmp/loopmanager/BOOT
+
+	search --no-floppy --set=root --label SYSTEM
+	configfile /boot/grub/grub.cfg
+
+Gofus: 2025/08/29 10:55:00 iso_installer.go:41: rsync failed!!
+Gofus: 2025/08/29 10:55:00 iso_installer.go:42: golang error: exit status 11
+Gofus: 2025/08/29 10:55:00 iso_installer.go:43: stdout: 
+Gofus: 2025/08/29 10:55:00 iso_installer.go:44: stderr: 
