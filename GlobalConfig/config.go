@@ -12,6 +12,7 @@ import (
 type Config struct {
 	Verbose    bool   `flag:"verbose" default:"false" usage:"Enable verbose output"`
 	Action     string `required:"true" valid:"format,configure" flag:"action" usage:"Action to perform"`
+	Partition  string `flag:"partition" usage:"specify which partition we want to change, used with configure action"`
 	ConfigFile string `flag:"config" usage:"Config file for either action"`
 	InFile     string `flag:"infile" usage:"Input file path"`
 	OutFile    string `flag:"outfile" usage:"Output file path"`

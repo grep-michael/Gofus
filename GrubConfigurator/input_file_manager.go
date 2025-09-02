@@ -20,7 +20,6 @@ func NewISO(rawPath string) *ISO {
 		config:      globalconfig.GetGlobalState(),
 	}
 }
-
 func (iso *ISO) Unmount() {
 	if iso.config.Verbose {
 		fmt.Printf("Unmounting %s\n", iso.MountDirectory)
@@ -33,7 +32,6 @@ func (iso *ISO) Unmount() {
 		log.Fatalf("failed to mount ISO\nstdout:%s\nstderr:%s\n\n", stdout, stderr)
 	}
 }
-
 func (iso *ISO) Mount() {
 	iso.generateMountDriectory()
 	if iso.config.Verbose {

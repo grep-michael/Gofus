@@ -33,6 +33,15 @@ func main() {
 
 }
 
+func ConfigureMain() {
+	cfg := globalconfig.GetGlobalState()
+	inFile := cfg.InFile
+	if inFile == "" {
+		fmt.Fprintf(os.Stderr, "Infile not specified!\n")
+		os.Exit(1)
+	}
+}
+
 func FormatMain() {
 	cfg := globalconfig.GetGlobalState()
 	inFile := cfg.InFile
